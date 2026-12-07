@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+
+<title>Mohit Trader | Trading Education</title>
+
+<meta name="description" content="Learn stock market basics, technical analysis, chart reading and risk management with Mohit Trader.">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#071426;
+    color:white;
+    line-height:1.6;
+}
+
+.container{
+    width:100%;
+    max-width:480px;
+    margin:auto;
+    padding:18px;
+}
+
+.hero{
+    text-align:center;
+    padding:25px 0 15px;
+}
+
+.logo{
+    width:65px;
+    height:65px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#f5c451,#ff8c00);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
+    color:#071426;
+    box-shadow:0 0 25px #e7a92b55;
+}
+
+.hero h1{
+    font-size:29px;
+    margin-top:13px;
+    font-weight:900;
+    color:#ffc857;
+    letter-spacing:1px;
+}
+
+.hero p{
+    color:#c3d0df;
+    font-size:14px;
+    margin-top:5px;
+}
+
+/* ROUND PROFILE IMAGE */
+
+.profile-image{
+    width:145px;
+    height:145px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:18px auto;
+    border:4px solid #ffc857;
+    box-shadow:0 0 25px #ffc85770;
+}
+
+.profile-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* IMAGE CAROUSEL */
+
+.carousel{
+    position:relative;
+    width:100%;
+    height:290px;
+    overflow:hidden;
+    border-radius:17px;
+    margin:20px 0;
+    border:2px solid #dcae43;
+    background:#10233c;
+}
+
+.slides{
+    display:flex;
+    height:100%;
+    transition:transform .5s ease;
+}
+
+.slide{
+    min-width:100%;
+    height:100%;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:50%;
+    background:#0009;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    z-index:2;
+}
+
+.prev{
+    left:10px;
+}
+
+.next{
+    right:10px;
+}
+
+.dots{
+    position:absolute;
+    bottom:12px;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+}
+
+.dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#ffffff80;
+    border:none;
+    cursor:pointer;
+}
+
+.dot.active{
+    background:#ffc857;
+    width:23px;
+    border-radius:10px;
+}
+
+/* JOIN BUTTON */
+
+.join-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    background:linear-gradient(90deg,#16a34a,#00c878);
+    color:white;
+    padding:16px;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:bold;
+    margin:18px 0;
+    box-shadow:0 5px 20px #00c87835;
+    transition:.3s;
+}
+
+.join-btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.1);
+}
+
+.telegram-icon{
+    margin-right:7px;
+}
+
+/* SECTION */
+
+.section{
+    background:#10233b;
+    border:1px solid #243c59;
+    border-radius:14px;
+    padding:20px;
+    margin-top:20px;
+}
+
+.section h2{
+    color:#ffc857;
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+.section p{
+    color:#c7d2df;
+    font-size:14px;
+}
+
+.feature{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin:15px 0;
+    color:#e2eaf4;
+    font-size:14px;
+}
+
+.feature-icon{
+    width:35px;
+    height:35px;
+    min-width:35px;
+    background:#263b53;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    font-size:18px;
+}
+
+.highlight{
+    color:#ffc857;
+    font-weight:bold;
+}
+
+.bottom-join{
+    text-align:center;
+    padding:20px 0;
+}
+
+.bottom-join h2{
+    font-size:23px;
+    color:#ffc857;
+    margin-bottom:8px;
+}
+
+footer{
+    border-top:1px solid #263b53;
+    text-align:center;
+    padding:20px 5px;
+    color:#8999ad;
+    font-size:11px;
+}
+
+.disclaimer{
+    background:#291f16;
+    border:1px solid #74542c;
+    padding:13px;
+    border-radius:10px;
+    color:#e7c99c;
+    font-size:11px;
+    margin-top:18px;
+}
+
+@media(max-width:360px){
+    .hero h1{
+        font-size:25px;
+    }
+
+    .carousel{
+        height:240px;
+    }
+
+    .profile-image{
+        width:125px;
+        height:125px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <div class="logo">MT</div>
+
+        <h1>MOHIT TRADER</h1>
+
+        <p>Stock Market Learning & Education</p>
+
+        <!-- ROUND IMAGE BELOW NAME -->
+
+        <div class="profile-image">
+
+            <img
+            src="profile.jpg"
+            alt="Mohit Trader Profile Photo">
+
+        </div>
+
+    </div>
+
+
+    <!-- IMAGE CAROUSEL -->
+
+    <div class="carousel" id="carousel">
+
+        <div class="slides" id="slides">
+
+            <div class="slide">
+                <img
+                src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900"
+                alt="Stock market trading charts">
+            </div>
+
+            <div class="slide">
+                <img
+                src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=900"
+                alt="Financial market analysis">
+            </div>
+
+            <div class="slide">
+                <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900"
+                alt="Market data analysis">
+            </div>
+
+        </div>
+
+        <button class="arrow prev" onclick="moveSlide(-1)">❮</button>
+
+        <button class="arrow next" onclick="moveSlide(1)">❯</button>
+
+        <div class="dots" id="dots"></div>
+
+    </div>
+
+
+    <!-- MAIN HEADING -->
+
+    <div class="hero">
+
+        <h2 style="font-size:23px;color:#fff;">
+            Welcome To <span style="color:#ffc857;">Mohit Trader</span>
+        </h2>
+
+        <p>
+            Learn • Understand • Grow Your Market Knowledge
+        </p>
+
+    </div>
+
+
+    <!-- TELEGRAM JOIN -->
+
+    <a class="join-btn"
+       href="https://t.me/YourChannelUsername"
+       target="_blank"
+       rel="noopener noreferrer">
+
+       <span class="telegram-icon">➤</span>
+       JOIN FREE TELEGRAM CHANNEL
+
+    </a>
+
+
+    <!-- ABOUT SECTION -->
+
+    <div class="section">
+
+        <h2>About Mohit Trader</h2>
+
+        <p>
+            Welcome to Mohit Trader. Our goal is to help people
+            understand stock market concepts through educational
+            content, technical analysis and market learning.
+        </p>
+
+    </div>
+
+
+    <!-- LEARNING SECTION -->
+
+    <div class="section">
+
+        <h2>What You Can Learn</h2>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <div>
+                <strong>Technical Analysis</strong>
+                <p>Understand charts, trends and market structure.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📈</div>
+            <div>
+                <strong>Stock Market Education</strong>
+                <p>Learn basic stock market concepts and terminology.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📚</div>
+            <div>
+                <strong>Trading Strategies</strong>
+                <p>Explore educational trading concepts and setups.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <div>
+                <strong>Risk Management</strong>
+                <p>Understand risk, discipline and capital protection.</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TELEGRAM SECTION -->
+
+    <div class="bottom-join">
+
+        <h2>Join Our Free Community</h2>
+
+        <p style="color:#b7c5d6;font-size:14px;">
+            Get access to stock market educational updates
+            and learning resources.
+        </p>
+
+        <a class="join-btn"
+           href="https://t.me/YourChannelUsername"
+           target="_blank"
+           rel="noopener noreferrer">
+
+           ➤ JOIN TELEGRAM NOW
+
+        </a>
+
+        <p style="font-size:12px;color:#8c9eb3;">
+            Free Channel | Educational Content
+        </p>
+
+    </div>
+
+
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <strong>DISCLAIMER:</strong>
+
+        This website is for educational purposes only.
+        Stock market investments are subject to market risks.
+        We do not guarantee profits or returns.
+        Please consult a qualified financial professional
+        before making investment decisions.
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MOHIT TRADER
+
+        <br>
+
+        All Rights Reserved.
+
+        <br>
+
+        Learn The Market With Knowledge & Discipline.
+
+    </footer>
+
+</div>
+
+
+<!-- CAROUSEL JAVASCRIPT -->
+
+<script>
+
+let currentSlide = 0;
+
+const slides = document.getElementById("slides");
+
+const totalSlides = slides.children.length;
+
+const dotsContainer = document.getElementById("dots");
+
+for(let i=0; i<totalSlides; i++){
+
+    let dot = document.createElement("button");
+
+    dot.className = "dot";
+
+    dot.onclick = function(){
+        currentSlide = i;
+        updateSlide();
+    };
+
+    dotsContainer.appendChild(dot);
+
+}
+
+const dots = document.querySelectorAll(".dot");
+
+function updateSlide(){
+
+    slides.style.transform =
+    `translateX(-${currentSlide * 100}%)`;
+
+    dots.forEach((dot,index)=>{
+
+        dot.classList.toggle(
+            "active",
+            index === currentSlide
+        );
+
+    });
+
+}
+
+function moveSlide(direction){
+
+    currentSlide =
+    (currentSlide + direction + totalSlides) % totalSlides;
+
+    updateSlide();
+
+}
+
+// AUTO SLIDE EVERY 3 SECONDS
+
+let autoSlide = setInterval(function(){
+
+    moveSlide(1);
+
+},3000);
+
+
+// PAUSE ON TOUCH / HOVER
+
+const carousel = document.getElementById("carousel");
+
+carousel.addEventListener("mouseenter",()=>{
+    clearInterval(autoSlide);
+});
+
+carousel.addEventListener("mouseleave",()=>{
+    clearInterval(autoSlide);
+
+    autoSlide = setInterval(()=>{
+        moveSlide(1);
+    },3000);
+});
+
+updateSlide();
+
+</script>
+
+</body>
+</html>
